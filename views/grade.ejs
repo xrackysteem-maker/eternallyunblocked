@@ -1,0 +1,31 @@
+<div class="grade-overlay" id="grade-overlay">
+	<div class="grade-card" role="group" aria-labelledby="grade-title">
+		<div class="grade-head">
+			<h2 id="grade-title">Grade calculator</h2>
+			<div class="grade-head-right">
+				<span class="grade-badge">auto-dismiss</span>
+				<button type="button" class="grade-close" id="grade-close" aria-label="Dismiss grade calculator">&times;</button>
+			</div>
+		</div>
+
+		<label class="grade-label" for="grade-name">Assignment</label>
+		<input class="grade-input" id="grade-name" type="text" placeholder="e.g. Final exam" autocomplete="off" />
+
+		<label class="grade-label" for="grade-score">Score (%)</label>
+		<input class="grade-input" id="grade-score" type="number" min="0" max="100" step="0.1" placeholder="0 - 100" autocomplete="off" />
+
+		<div class="grade-result">
+			<div class="grade-letter" id="grade-letter">&ndash;</div>
+			<div class="grade-meta">
+				<span id="grade-points">GPA points</span>
+				<span id="grade-message">Enter a score between 0 and 100</span>
+			</div>
+		</div>
+
+		<div class="grade-track">
+			<div class="grade-bar" id="grade-bar"></div>
+		</div>
+
+		<button type="button" class="grade-reset" id="grade-reset">Reset</button>
+	</div>
+</div>
