@@ -5,11 +5,11 @@
 :root {
   --bg: #19191a;
   --font: "Montserrat", sans-serif;
-  --color-1: #3a027e;
-  --color-2: #c800ff;
+  --color-1: #7f1029;
+  --color-2: #fb7185;
   --border-card: rgba(49, 49, 49, 1);
   --card-background: rgb(83, 77, 77);
-  --accent: #8b3dff;
+  --accent: #e11d48;
 }
 
 /* ---- reset ---- */
@@ -128,7 +128,7 @@ footer a:hover {
   z-index: 1;
   width: 170px;
   transition: width 0.5s ease, border-radius 0.5s ease, box-shadow 0.5s ease;
-  border: 1px solid #222222;
+  border: 1px solid rgba(255, 255, 255, 0.38);
   padding: 12px;
 }
 
@@ -192,7 +192,7 @@ footer a:hover {
 .head {
   font-family: "Poppins";
   font-size: 36px;
-  color: #824dff;
+  color: #fb7185;
   width: 100%;
   text-align: center;
   animation: float 6s ease-out infinite;
@@ -230,6 +230,8 @@ body {
 
 .alignment-container-1 {
   height: 100%;
+  position: relative;
+  z-index: 1;
   display: flex;
   justify-content: center;
   flex-direction: column;
@@ -237,7 +239,7 @@ body {
 }
 
 .i1 {
-  background-color: #824dff;
+  background-color: #d61f3c;
   border-radius: 12px;
   border: 0;
   box-sizing: border-box;
@@ -262,6 +264,7 @@ body {
   align-items: center;
   width: 100%;
   height: 80px;
+  position: relative;
   z-index: 1;
   border-bottom: 1px solid #222222;
 }
@@ -278,7 +281,7 @@ body {
 
 .sidebar a.active {
   color: #ffffff;
-  background: #a772ff;
+  background: #e11d48;
   border-radius: 10px;
   z-index: 1;
 }
@@ -569,7 +572,7 @@ ul li::before {
   font-size: 1.2rem;
   text-align: center;
   margin-top: 10px;
-  background-image: linear-gradient(90deg, #3a027e, #c800ff);
+  background-image: linear-gradient(90deg, #fda4af, #e11d48);
   background-clip: text;
   font-family: "Poppins";
   -webkit-background-clip: text;
@@ -586,7 +589,7 @@ a {
 }
 
 #404 {
-  color: #824dff;
+  color: #fb7185;
   font-size: 24px;
   font-family: "Poppins";
 }
@@ -676,7 +679,7 @@ iframe {
 }
 
 .suggestions a:hover {
-  background-color: #a872ff5b;
+  background-color: rgba(225, 29, 72, 0.36);
 }
 
 svg {
@@ -710,7 +713,7 @@ svg {
 }
 
 .nav-active:hover {
-  background-color: #302f2f;
+  background-color: rgba(214, 31, 60, 0.18);
 }
 
 .nav-btn {
@@ -725,7 +728,7 @@ svg {
 }
 
 .nav-btn:hover {
-  background-color: #302f2f;
+  background-color: rgba(214, 31, 60, 0.18);
 }
 
 a {

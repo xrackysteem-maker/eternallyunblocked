@@ -1,0 +1,194 @@
+/* ============================================================
+   eternal ub — wave backdrop + brand
+   A layered, seamlessly looping red wave gradient that sits
+   behind the app, plus the "eternal ub" wordmark treatments.
+   ============================================================ */
+
+:root {
+	--eu-red-950: #3f0215;
+	--eu-red-900: #7f1029;
+	--eu-red-800: #9f1239;
+	--eu-red-700: #be123c;
+	--eu-red-600: #d61f3c;
+	--eu-red-500: #e11d48;
+	--eu-red-400: #f43f5e;
+	--eu-red-300: #fb7185;
+	--eu-red-200: #fda4af;
+}
+
+/* ---- backdrop layer ---------------------------------------- */
+
+.wave-bg {
+	position: fixed;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+	background: transparent;
+}
+
+/* soft red bloom behind the crest of the waves */
+.wave-bg::before {
+	content: "";
+	position: absolute;
+	inset: -15% -10% 0 -10%;
+	background:
+		radial-gradient(65% 42% at 50% 0%, rgba(225, 29, 72, 0.32), rgba(225, 29, 72, 0) 72%),
+		radial-gradient(80% 45% at 88% 18%, rgba(244, 63, 94, 0.16), rgba(244, 63, 94, 0) 72%);
+}
+
+/* Each track is twice the viewport width so it can slide one
+   full wave period (-50% of its own width) without a seam. */
+.wave-track {
+	position: absolute;
+	left: 0;
+	width: 200%;
+	height: 100%;
+	will-change: transform;
+	animation: eu-wave-drift 26s linear infinite;
+}
+
+.wave-bg svg.wave {
+	position: absolute;
+	top: -8%;
+	left: 0;
+	width: 100%;
+	height: 116%;
+	z-index: auto;
+	display: block;
+	filter: none;
+	animation: eu-wave-bob 9s ease-in-out infinite alternate;
+}
+
+/* back layer — soft, out of focus haze */
+.wave-track--1 {
+	top: 4%;
+	height: 72%;
+	opacity: 0.5;
+	animation-duration: 32s;
+}
+
+.wave-bg svg.wave--1 {
+	filter: blur(16px);
+	animation-duration: 11s;
+}
+
+/* mid layer — the signature vivid red band */
+.wave-track--2 {
+	top: 21%;
+	height: 70%;
+	opacity: 0.82;
+	animation-duration: 21s;
+}
+
+.wave-bg svg.wave--2 {
+	animation-duration: 8s;
+}
+
+/* front layer — deep crimson anchoring the bottom of the page */
+.wave-track--3 {
+	top: 39%;
+	height: 68%;
+	opacity: 1;
+	animation-duration: 15s;
+}
+
+.wave-bg svg.wave--3 {
+	animation-duration: 7s;
+}
+
+@keyframes eu-wave-drift {
+	from {
+		transform: translate3d(0, 0, 0);
+	}
+
+	to {
+		transform: translate3d(-50%, 0, 0);
+	}
+}
+
+@keyframes eu-wave-bob {
+	from {
+		transform: translate3d(0, 0, 0);
+	}
+
+	to {
+		transform: translate3d(0, -2.5%, 0);
+	}
+}
+
+/* ---- brand -------------------------------------------------- */
+
+.logo-image h1.brand-title {
+	margin: 0;
+	font-size: clamp(2.2rem, 6.5vw, 4rem) !important;
+	font-weight: 700;
+	letter-spacing: -0.03em;
+	line-height: 1.05;
+	color: transparent !important;
+	background-image: linear-gradient(100deg,
+			#ffffff 0%,
+			#ffe4e6 24%,
+			#fff5f6 48%,
+			#ffd9de 74%,
+			#ffffff 100%);
+	background-size: 220% 100%;
+	-webkit-background-clip: text;
+	background-clip: text;
+	-webkit-text-fill-color: transparent;
+	animation: eu-brand-sheen 9s ease-in-out infinite;
+	filter: drop-shadow(0 6px 28px rgba(225, 29, 72, 0.45));
+}
+
+@keyframes eu-brand-sheen {
+	0%,
+	100% {
+		background-position: 0% 50%;
+	}
+
+	50% {
+		background-position: 100% 50%;
+	}
+}
+
+.brand-mark {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.brand-name {
+	font-family: "Poppins", sans-serif;
+	font-size: 1rem;
+	font-weight: 600;
+	letter-spacing: 0.01em;
+	white-space: nowrap;
+	color: transparent;
+	background-image: linear-gradient(100deg, #ffffff 0%, var(--eu-red-200) 100%);
+	-webkit-background-clip: text;
+	background-clip: text;
+	-webkit-text-fill-color: transparent;
+}
+
+/* ---- narrow viewports --------------------------------------- */
+
+@media (max-width: 700px) {
+
+	.brand-mark {
+		gap: 7px;
+	}
+
+	.brand-name {
+		font-size: 0.85rem;
+	}
+}
+
+/* ---- motion preferences ------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+
+	.wave-track,
+	.wave-bg svg.wave,
+	.logo-image h1.brand-title {
+		animation: none !important;
+	}
+}
