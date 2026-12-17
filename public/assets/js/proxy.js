@@ -75,10 +75,14 @@ function proxy(url) {
     // Show the ad before proxying the URL
     show_videoad(url);
 
+    // The loading screen stays up until the proxied page fires its load event
+    if (window.shuttleLoader) window.shuttleLoader.show(url);
+
     document.getElementById("align").style.display = "flex";
     document.querySelector(".sidebar").style.display = "none";
     registerSW().then(worker => {
         if(!worker) {
+            if (window.shuttleLoader) window.shuttleLoader.hide();
             return msg.innerHTML = "Error: Your browser does not support service workers or is blocking them (private browsing mode?), try using a different browser";
         }
         frame.src = resolveURL(url);
@@ -86,6 +90,7 @@ function proxy(url) {
 }
 
 function exit() {
+	if (window.shuttleLoader) window.shuttleLoader.hide();
 	document.getElementById("align").style.display = "none";
 	document.querySelector(".sidebar").style.display = "";
 	frame.src = "";
