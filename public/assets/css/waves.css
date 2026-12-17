@@ -117,6 +117,18 @@
 	}
 }
 
+/* ---- stacking ------------------------------------------------
+   The backdrop is a fixed, z-index: 0 layer, so it paints on top of
+   any statically positioned page content. Anything that must stay
+   visible gets .page-content to sit above it, matching the
+   convention already used by .sidebar and .alignment-container-1.
+   ----------------------------------------------------------- */
+
+.page-content {
+	position: relative;
+	z-index: 1;
+}
+
 /* ---- brand -------------------------------------------------- */
 
 .logo-image h1.brand-title {

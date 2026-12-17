@@ -13,8 +13,8 @@ const routes = [
 
 const navItems = [
 	["/", "Home"],
-	["/math", "Games"],
-	["/physics", "Apps"],
+	["/math", "Study"],
+	["/physics", "Tools"],
 	["/settings", "Settings"]
 ];
 
