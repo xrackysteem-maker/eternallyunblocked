@@ -129,6 +129,15 @@
 	z-index: 1;
 }
 
+/* The nav sits on top of the backdrop, so the gradient drifting behind
+   it would otherwise wash out the menu labels. A frosted bar keeps the
+   labels on a stable, dark surface without hiding the waves entirely. */
+.sidebar {
+	background: rgba(11, 11, 11, 0.55);
+	backdrop-filter: blur(10px);
+	-webkit-backdrop-filter: blur(10px);
+}
+
 /* ---- brand -------------------------------------------------- */
 
 .logo-image h1.brand-title {
