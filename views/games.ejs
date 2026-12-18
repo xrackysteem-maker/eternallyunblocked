@@ -2,10 +2,46 @@
 <div class="page-content" style="width: 100%; height: 100%; margin: 0; padding: 0;">
     <iframe 
         id="ifr" 
-        src="/shuttle-uv/hvtr%3A-%2Fqhwtvlgmctj.aoo" 
+        data-src="/shuttle-uv/hvtr%3A-%2Fqhwtvlgmctj.aoo" 
         style="width: 100%; height: 100%; border: none;">
     </iframe>
 </div>
+
+<script>
+    // A proxied URL is only handled once the proxy's service worker has taken
+    // control of this page. Its scope is /shuttle-uv/, so the page itself is
+    // never "controlled" — the first in-scope frame request can slip past the
+    // worker and reach the server, which answers 404. Retrying the same URL
+    // once it is in place goes through the worker (that is also what makes a
+    // manual refresh work), so retry a couple of times if the first load fails.
+    (async () => {
+        const frame = document.getElementById("ifr");
+        const target = frame.dataset.src;
+        const looksBroken = () => {
+            try {
+                const text = frame.contentDocument.body.innerText;
+                return /404|Hmmm\.\.\.|not found/i.test(text);
+            } catch (e) {
+                return false; // Cross-origin: the page loaded fine.
+            }
+        };
+
+        try {
+            await registerSW();
+        } catch (e) {
+            console.error(e);
+        }
+
+        frame.src = target;
+        for (let attempt = 0; attempt < 4; attempt++) {
+            await new Promise((r) => setTimeout(r, 1200 * (attempt + 1)));
+            if (!looksBroken()) return;
+            frame.src = "about:blank";
+            await new Promise((r) => setTimeout(r, 150));
+            frame.src = target;
+        }
+    })();
+</script>
 
 <style>
     html, body {
