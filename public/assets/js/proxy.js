@@ -77,6 +77,9 @@ function searchurl(url) {
 	const query = encodeURIComponent(url);
 	lastSearchUrl = null;
 
+	// Bing is the default for first-time visitors: Google, DuckDuckGo and Brave
+	// mostly answer proxy traffic with bot walls. Anyone who has picked an engine
+	// in Settings keeps their choice.
 	switch (localStorage.getItem("shuttle||search")) {
 		case "ddg":
 			lastSearchUrl = `https://duckduckgo.com/?q=${query}`;
@@ -84,12 +87,12 @@ function searchurl(url) {
 		case "brave":
 			lastSearchUrl = `https://search.brave.com/search?q=${query}`;
 			break;
-		case "bing":
-			lastSearchUrl = `https://www.bing.com/search?q=${query}`;
-			break;
-		default:
 		case "google":
 			lastSearchUrl = `https://www.google.com/search?q=${query}`;
+			break;
+		case "bing":
+		default:
+			lastSearchUrl = `https://www.bing.com/search?q=${query}`;
 			break;
 	}
 	proxy(lastSearchUrl);

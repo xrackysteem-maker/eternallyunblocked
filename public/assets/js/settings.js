@@ -19,7 +19,10 @@ window.addEventListener("load", () => {
 	try {
 	const st = localStorage.getItem("shuttle||themehex");
 	if (st) document.querySelector("#colorPicker").value = savedTheme;
-	if(localStorage.getItem("shuttle||search")) findSel(searchSelector, localStorage.getItem("shuttle||search")).selected = true;
+	// Mirrors the first-run default in proxy.js so the dropdown reflects what is
+	// actually used when the visitor has never picked an engine.
+	const searchEngine = localStorage.getItem("shuttle||search") || "bing";
+	if (findSel(searchSelector, searchEngine)) findSel(searchSelector, searchEngine).selected = true;
 	if(localStorage.getItem("shuttle||proxy")) findSel(proxySelector, localStorage.getItem("shuttle||proxy")).selected = true;
 	} catch {}
 	searchSelector.addEventListener("change", e => localStorage.setItem("shuttle||search", e.target.value));
