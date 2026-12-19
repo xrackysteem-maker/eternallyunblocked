@@ -1,5 +1,7 @@
 import { createBareServer } from "@tomphttp/bare-server-node";
 import { createServer } from "node:http";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { uvPath } from "@titaniumnetwork-dev/ultraviolet";
 import { dynamicPath } from "@nebula-services/dynamic";
 import express from "express";
@@ -60,6 +62,38 @@ app.set("view engine", "ejs")
 app.use(express.static("./public"));
 app.use("/uv/", express.static(uvPath));
 app.use("/dynamic/", express.static(dynamicPath))
+
+/**
+ * Ultraviolet 2.0.0 rewrites `import("./chunk.js")` into
+ * `__uv.rewriteImport(<module url>, "./chunk.js")`, but rewriteImport(specifier, base)
+ * takes the specifier first. The call therefore resolves to the module's own URL
+ * instead of the chunk, so any lazily loaded route (e.g. CineLite's watch page)
+ * fails to import and the app crashes with a React "element type is invalid" error.
+ *
+ * Serve the stock handler with a wrapper that spots the swapped call and passes
+ * the arguments in the order rewriteImport expects.
+ */
+const uvHandlerPatch = `
+;(function () {
+	var uv = self.__uv;
+	if (!uv || typeof uv.rewriteImport !== "function" || uv.rewriteImport.__shuttlePatched) return;
+	var original = uv.rewriteImport;
+	var patched = function (a, b, meta) {
+		// The rewriter always emits (module url, specifier); rewriteImport wants (specifier, base).
+		if (typeof a === "string" && /^https?:\\/\\//i.test(a) && typeof b === "string") {
+			return original.call(uv, b, a, meta);
+		}
+		return original.call(uv, a, b, meta);
+	};
+	patched.__shuttlePatched = true;
+	uv.rewriteImport = patched;
+})();
+`;
+
+app.get("/uv-patch/handler.js", (_, res) => {
+	res.type("application/javascript");
+	res.send(readFileSync(join(uvPath, "uv.handler.js"), "utf8") + uvHandlerPatch);
+});
 
 for (const [path, page] of routes) {
 	app.get(path, (_, res) => res.render("layout", {
