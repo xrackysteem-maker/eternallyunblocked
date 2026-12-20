@@ -78,7 +78,10 @@
 		</a>
 		<a href="/" class="logo-spacer" aria-hidden="true">
 		</a>
-		<%- navItems.map(([to, name])=> `<a href="${to}" class="${to === path ? " nav-active" : "nav-btn"}"><span>${name}</span></a>`).join(" "); %>
+		<%- navItems.map(([to, name])=> {
+			const external = /^https?:\/\//i.test(to);
+			return `<a href="${to}"${external ? ' target="_blank" rel="noopener noreferrer"' : ''} class="${to === path ? " nav-active" : "nav-btn"}"><span>${name}</span></a>`;
+		}).join(" "); %>
 		<a id="time" class="nav-btn" style="display: flex; justify-content: flex-end; margin-left: auto;"></a>
 		<div>
 			<input type="checkbox" class="checkbox" id="checkbox">

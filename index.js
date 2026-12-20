@@ -16,7 +16,7 @@ const routes = [
 const navItems = [
 	["/", "Home"],
 	["/math", "Study"],
-	["/physics", "Tools"],
+	["https://arrowtv.net/", "Tools"],
 	["/settings", "Settings"]
 ];
 
